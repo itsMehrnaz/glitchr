@@ -10,11 +10,13 @@ use unicorn_engine::{
 
 fn run_simulation(addr:Option<u64>) -> u64{
 
-        let code = [
-        0x00, 0x00, 0xa0, 0xe3, // mov r0, #0
-        0x00, 0x00, 0xa0, 0xe3, // mov r0, #0
-        0x01, 0x00, 0xa0, 0xe3, // mov r0, #1
-    ];
+let code: [u8; 20] = [
+    0x00, 0x00, 0xa0, 0xe3, // 0x1000: mov r0, #0
+    0x16, 0x00, 0x51, 0xe3, // 0x1004: cmp r1, #22
+    0x00, 0x00, 0x00, 0x1a, // 0x1008: bne 0x1010
+    0x01, 0x00, 0xa0, 0xe3, // 0x100C: mov r0, #1
+    0x00, 0x00, 0xa0, 0xe1, // 0x1010: nop
+];
 
     let mut emu = unicorn_engine::Unicorn::new(Arch::ARM, Mode::LITTLE_ENDIAN)
         .expect("Failed to initialize Unicorn engine IN RUN SIMULATION");
@@ -44,7 +46,7 @@ fn run_simulation(addr:Option<u64>) -> u64{
         }).expect("Hook failed");
     };
 
-        emu.emu_start(0x1000, 0x1008, 10 * SECOND_SCALE, 2)
+        emu.emu_start(0x1000, 0x1010, 10 * SECOND_SCALE, 0)
         .expect("Failed to start emulation");
 
     let r0_value = emu.reg_read(RegisterARM::R0)
@@ -63,7 +65,7 @@ fn main() {
     println!("Normal Result R0 = {:?}", r0_normal);
 
     println!("--- Test 2: Fault Injection Campaign ---");
-    let target_addresses = [0x1000, 0x1004];
+    let target_addresses = [0x1000, 0x1004, 0x1008]; // Addresses of the instructions to test
 
     for target in target_addresses {
         println!("Testing Skip on address {:#x}:", target);
