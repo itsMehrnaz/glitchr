@@ -1,0 +1,7 @@
+target,skip,insn_flip,reg_flip,flag_flip
+boot_protected,14.29,2.41,1.19,3.57
+boot_unprotected,25.0,3.63,0.81,6.25
+flag_protected,21.25,4.39,0.98,5.0
+flag_unprotected,25.0,4.38,0.84,6.25
+pin_protected,0.0,0.56,0.81,0.0
+pin_unprotected,25.0,3.67,0.81,6.25

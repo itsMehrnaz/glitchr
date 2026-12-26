@@ -1,0 +1,7 @@
+variant,check,1,2,3-8,>8
+protected,boot,1.77,1.55,1.56,1.52
+protected,flag,2.13,1.48,2.22,1.63
+protected,pin,0.82,0.57,0.6,0.53
+unprotected,boot,1.91,1.45,1.52,1.52
+unprotected,flag,2.04,1.69,,1.73
+unprotected,pin,1.91,1.45,1.59,1.52

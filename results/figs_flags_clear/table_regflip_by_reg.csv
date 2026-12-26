@@ -1,0 +1,7 @@
+target,r0,r1,r2,r3
+boot_protected,96,27,0,48
+boot_unprotected,48,18,0,0
+flag_protected,64,27,0,9
+flag_unprotected,42,18,0,0
+pin_protected,48,18,0,0
+pin_unprotected,48,18,0,0

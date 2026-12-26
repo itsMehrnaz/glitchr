@@ -1,0 +1,8 @@
+[package]
+name = "glitchr"
+version = "0.2.0"
+edition = "2021"
+description = "Small software fault-injection simulator for ARM32 checks (Unicorn)"
+
+[dependencies]
+unicorn-engine = "2.1.5"

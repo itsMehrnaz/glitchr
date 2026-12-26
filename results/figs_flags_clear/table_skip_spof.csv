@@ -1,0 +1,7 @@
+target,insn_idx,bypass
+boot_protected,9,100.0
+boot_unprotected,2,100.0
+flag_protected,1,6.2
+flag_protected,3,100.0
+flag_unprotected,2,100.0
+pin_unprotected,2,100.0
