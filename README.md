@@ -59,6 +59,8 @@ Share of injected faults that produced a bypass, in %:
 also bypasses, and the skip rate of the unprotected routines doubles from 25% to 50%. Both settings are reported,
 see `results/`.
 
+Technical report: [docs/Jalalifar_Glitchr_Technical_Report.pdf](docs/Jalalifar_Glitchr_Technical_Report.pdf)
+
 ## Run it
 
 ```bash
