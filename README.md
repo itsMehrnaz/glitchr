@@ -1,7 +1,7 @@
 # Glitchr
 
 A small software fault-injection simulator. It runs ARM32 security checks in the
-[Unicorn](https://www.unicorn-engine.org/) emulator and injects every possible single fault of four kinds, to see
+[Unicorn](https://www.unicorn-engine.org/) emulator and injects every single fault of four fault models (within the limits listed below), to see
 which software countermeasures actually stop a bypass.
 
 > **Scope.** Six hand-written routines, single faults, ARM32 only, no hardware validation.
@@ -46,15 +46,18 @@ Share of injected faults that produced a bypass, in %:
 | boot, unprotected | 25.0 | 3.63 | 0.81 | 6.25 |
 | boot, protected | 14.3 | 2.41 | **1.19** | 3.57 |
 
-- Duplicating the check stops every single skip and flag flip.
+- Duplicating the check (`pin`) stops every single skip and flag flip.
 - A high-Hamming-distance constant barely helps against skips: it protects the data, not the branch.
 - In the counter scheme the final branch is still a single point of failure, and the counter register is a new target.
 - No variant reduces register-flip bypasses.
 
 ![Bypass rate by fault model](docs/fig1_bypass_by_model.png)
 
-**Initial flags matter.** With `Z = 1` at start (Unicorn's default state) skipping `cmp` also bypasses, and the skip
-rate of the unprotected routines doubles from 25% to 50%. Both settings are reported, see `results/`.
+*Figure: bypass rate per check and fault model, all flags clear at start.*
+
+**Initial flags matter.** With `Z = 1` at start (which is what we observed in Unicorn's default state) skipping `cmp`
+also bypasses, and the skip rate of the unprotected routines doubles from 25% to 50%. Both settings are reported,
+see `results/`.
 
 ## Run it
 
@@ -69,7 +72,7 @@ Needs Rust and the `unicorn-engine` crate (see `Cargo.toml`). A self-test runs f
 Analysis (pandas, matplotlib):
 
 ```bash
-python3 analysis/analyze.py report.csv figs
+python3 analysis/analyze.py results/report.csv figs
 ```
 
 ## Output
@@ -77,6 +80,7 @@ python3 analysis/analyze.py report.csv figs
 `report.csv` has one row per injected fault:
 `target, protected, wrong_input, hd, fault_model, insn_idx, step, bit, reg, verdict`.
 `hd` is the Hamming distance between the wrong input and the accepted value; `step` is the dynamic step on the golden path.
+The program writes the CSV files to the current directory; the committed copies are in `results/`.
 
 ## Layout
 
@@ -100,7 +104,12 @@ docs/                  figures (and the technical report PDF, once you add it)
 - B. Yuce, P. Schaumont, M. Witteman. *Fault attacks on secure embedded software: threats, design, and evaluation.* 2018. [arXiv:2003.10513](https://arxiv.org/abs/2003.10513)
 - N. Moro et al. *Formal verification of a software countermeasure against instruction skip attacks.* 2014. [arXiv:1402.6461](https://arxiv.org/abs/1402.6461)
 - M. Hoffmann, F. Schellenberg, C. Paar. *ARMORY: fully automated and exhaustive fault simulation on ARM-M binaries.* [arXiv:2105.13769](https://arxiv.org/abs/2105.13769)
+- K. Murdock, M. Thompson, D. Oswald. *FaultFinder: lightning-fast, multi-architectural fault injection simulation.* ASHES 2024.
 - N. Lentini et al. *InjectV: modeling fault injection attacks in RISC-V simulation environment.* 2026. [arXiv:2606.12011](https://arxiv.org/abs/2606.12011)
+
+## License and author
+
+MIT, see `LICENSE`. Written by Mehrnaz Jalalifar.
 
 ## Changelog
 
