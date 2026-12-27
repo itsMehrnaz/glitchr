@@ -90,7 +90,7 @@ The program writes the CSV files to the current directory; the committed copies 
 src/main.rs            simulator, routines, campaign, CSV and summary
 analysis/analyze.py    tables and figures from the CSV files
 results/               report.csv, report_z.csv, figs_flags_clear/, figs_z1/
-docs/                  figures (and the technical report PDF, once you add it)
+docs/                  figures and the technical report (PDF)
 ```
 
 ## Known limitations
@@ -106,7 +106,7 @@ docs/                  figures (and the technical report PDF, once you add it)
 - B. Yuce, P. Schaumont, M. Witteman. *Fault attacks on secure embedded software: threats, design, and evaluation.* 2018. [arXiv:2003.10513](https://arxiv.org/abs/2003.10513)
 - N. Moro et al. *Formal verification of a software countermeasure against instruction skip attacks.* 2014. [arXiv:1402.6461](https://arxiv.org/abs/1402.6461)
 - M. Hoffmann, F. Schellenberg, C. Paar. *ARMORY: fully automated and exhaustive fault simulation on ARM-M binaries.* [arXiv:2105.13769](https://arxiv.org/abs/2105.13769)
-- K. Murdock, M. Thompson, D. Oswald. *FaultFinder: lightning-fast, multi-architectural fault injection simulation.* ASHES 2024.
+- - K. Murdock, M. Thompson, D. Oswald. *FaultFinder: lightning-fast, multi-architectural fault injection simulation.* ASHES 2024. [ACM](https://dl.acm.org/doi/10.1145/3689939.3695788)
 - N. Lentini et al. *InjectV: modeling fault injection attacks in RISC-V simulation environment.* 2026. [arXiv:2606.12011](https://arxiv.org/abs/2606.12011)
 
 ## License and author
